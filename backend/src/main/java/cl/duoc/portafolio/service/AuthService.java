@@ -1,0 +1,63 @@
+package cl.duoc.portafolio.service;
+
+import cl.duoc.portafolio.dto.AuthResponse;
+import cl.duoc.portafolio.dto.LoginRequest;
+import cl.duoc.portafolio.dto.RegisterRequest;
+import cl.duoc.portafolio.dto.UsuarioDTO;
+import cl.duoc.portafolio.model.Rol;
+import cl.duoc.portafolio.model.Usuario;
+import cl.duoc.portafolio.repository.UsuarioRepository;
+import cl.duoc.portafolio.security.JwtService;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
+
+/**
+ * Lógica de autenticación:
+ * 1. Busca el usuario en la BD.
+ * 2. Compara la contraseña con el hash BCrypt guardado.
+ * 3. Si es correcta, genera un JWT firmado con el username y el rol.
+ */
+@Service
+public class AuthService {
+    private final UsuarioRepository usuarios;
+    private final PasswordEncoder encoder;
+    private final JwtService jwt;
+
+    public AuthService(UsuarioRepository usuarios, PasswordEncoder encoder, JwtService jwt) {
+        this.usuarios = usuarios;
+        this.encoder = encoder;
+        this.jwt = jwt;
+    }
+
+    public AuthResponse login(LoginRequest req) {
+        Usuario u = usuarios.findByUsername(req.username().trim())
+                .filter(x -> encoder.matches(req.password(), x.getPassword()))
+                // mismo mensaje si falla el usuario o la clave: no revela qué usuarios existen
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Usuario o contraseña incorrectos"));
+        return respuesta(u);
+    }
+
+    /** Regla de negocio: todo usuario que se registra desde la web recibe el rol USER (nunca ADMIN). */
+    public AuthResponse registrar(RegisterRequest req) {
+        String username = req.username().trim();
+        if (usuarios.existsByUsername(username)) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "El usuario ya existe");
+        }
+        Usuario u = usuarios.save(new Usuario(username, encoder.encode(req.password()), Rol.USER));
+        return respuesta(u);
+    }
+
+    /** Datos del usuario dueño del token (GET /api/auth/me). */
+    public UsuarioDTO perfil(String username) {
+        return usuarios.findByUsername(username)
+                .map(UsuarioDTO::de)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Usuario no encontrado"));
+    }
+
+    private AuthResponse respuesta(Usuario u) {
+        String token = jwt.generarToken(u.getUsername(), u.getRol().name());
+        return new AuthResponse(token, u.getUsername(), u.getRol().name(), jwt.getExpirationMs());
+    }
+}

@@ -1,16 +1,110 @@
-# React + Vite
+# Portafolio Personal Full Stack
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Proyecto que une el **frontend React** (portafolio) con el **backend Spring Boot** (API REST), conectados a una base de datos **MySQL en Laragon**, con autenticación **JWT** y **roles** (ADMIN / USER).
 
-Currently, two official plugins are available:
+```
+portafolio-fullstack/
+├── backend/     → API REST Spring Boot 3 (Java 17) + JPA + MySQL + JWT + Swagger
+├── frontend/    → React 19 + Vite + React-Bootstrap + axios (consume la API)
+├── database/    → portafolio.sql (script para Laragon / HeidiSQL)
+└── docs/        → GUIA_PRESENTACION.md (qué explicar por cada indicador + guion del video)
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Arquitectura y flujo de datos
 
-## React Compiler
+```
+[ React (5173) ] --axios + "Authorization: Bearer <JWT>"--> [ Spring Boot (8080) ]
+       ^                                                         |  JwtAuthFilter → SecurityConfig (roles)
+       |                     JSON                                |  Controller → Service → Repository (JPA)
+       +---------------------------------------------------------+
+                                                                 v
+                                                     [ MySQL Laragon (3306) · portafolio_db ]
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Requisitos
 
-## Expanding the ESLint configuration
+| Herramienta | Versión |
+|---|---|
+| Laragon (MySQL) | cualquier versión reciente |
+| Java JDK | 17 o superior |
+| Maven | 3.9+ (o el que trae IntelliJ / VS Code) |
+| Node.js | 18 o superior |
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 1. Base de datos (Laragon)
+
+1. Abre **Laragon** → **Iniciar todo**. MySQL queda en `localhost:3308` (puerto configurado en este Laragon), usuario `root`, **sin contraseña**. Si tu Laragon usa otro puerto, cámbialo en `backend/src/main/resources/application.properties` (`DB_PORT`).
+2. (Opcional) Botón **Base de datos** → HeidiSQL → *Archivo → Ejecutar archivo SQL* → `database/portafolio.sql`.
+   Si no lo ejecutas, el backend crea la base `portafolio_db` y las tablas solo (`createDatabaseIfNotExist` + `ddl-auto=update`).
+
+> Si tu MySQL de Laragon tiene contraseña, ejecuta el backend con `DB_PASS=tu_clave`.
+
+## 2. Backend
+
+```bash
+cd backend
+mvn spring-boot:run
+```
+
+- API: http://localhost:8080/api
+- **Swagger:** http://localhost:8080/swagger-ui.html
+- Al iniciar se crean los usuarios de prueba:
+
+| Usuario | Clave | Rol |
+|---|---|---|
+| admin | 1234 | ADMIN |
+| user | 1234 | USER |
+
+Pruebas automáticas (usan H2 en memoria, no requieren Laragon): `mvn test`
+
+## 3. Frontend
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Abre http://localhost:5173 . Pruebas: `npm test`.
+
+### Grabar el video de demostración (automático, sin audio)
+
+Con Laragon, backend y frontend corriendo, en otra terminal:
+
+```bash
+cd frontend
+npx playwright install chromium   # solo la primera vez
+npm run video
+```
+
+Se abre un navegador que recorre todo el flujo solo (Swagger, visitante, registro USER, 403, sesión persistente, login ADMIN, CRUD, mensajes y roles) con subtítulos por etapa. El video queda en `frontend/videos/*.webm`. Para ir más lento: `PAUSA_MS=3000 npm run video`.
+
+Si el backend está en otra URL, crea `frontend/.env` con `VITE_API_URL=http://IP:8080/api`.
+
+## Endpoints y permisos
+
+| Método | Endpoint | Público | USER | ADMIN |
+|---|---|:-:|:-:|:-:|
+| POST | /api/auth/login, /api/auth/register | ✅ | ✅ | ✅ |
+| GET | /api/auth/me | ❌ | ✅ | ✅ |
+| GET | /api/noticias, /api/noticias/{id}, /api/noticias/categorias | ✅ | ✅ | ✅ |
+| POST/PUT/DELETE | /api/noticias/** | ❌ | ❌ 403 | ✅ |
+| GET | /api/proyectos, /api/proyectos/{id} | ✅ | ✅ | ✅ |
+| POST/PUT/DELETE | /api/proyectos/** | ❌ | ❌ 403 | ✅ |
+| POST | /api/mensajes | ✅ | ✅ (queda asociado) | ✅ |
+| GET | /api/mensajes/mios | ❌ | ✅ | ✅ |
+| GET/DELETE | /api/mensajes, /api/mensajes/{id} | ❌ | ❌ 403 | ✅ |
+| GET/PUT/DELETE | /api/usuarios, /api/usuarios/{id}/rol, /api/usuarios/{id} | ❌ | ❌ 403 | ✅ |
+
+❌ sin token → **401**, ❌ con token pero sin rol → **403**.
+
+## Rutas del frontend
+
+| Ruta | Acceso |
+|---|---|
+| `/`, `/categorias`, `/noticias/:id`, `/login`, `/registro` | Público |
+| `/mi-cuenta` | USER y ADMIN |
+| `/admin`, `/admin/noticias/*`, `/admin/proyectos/*` | Solo ADMIN |
+
+## Origen del código
+
+Este repositorio integra y corrige dos proyectos previos: el frontend `portafolio-personal` y el backend `ms-backend`, siguiendo la pauta de la Presentación N° 3 (integración backend + BD + API REST + JWT + roles).
