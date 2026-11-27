@@ -56,6 +56,17 @@ public class AuthService {
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Usuario no encontrado"));
     }
 
+    /**
+     * Renovación del token: el usuario envía su JWT aún vigente y recibe uno nuevo
+     * con una nueva fecha de expiración. Se vuelve a leer el usuario de la BD para
+     * tomar su rol actual (si el usuario fue eliminado, no se renueva).
+     */
+    public AuthResponse renovar(String username) {
+        Usuario u = usuarios.findByUsername(username)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Usuario no encontrado"));
+        return respuesta(u);
+    }
+
     private AuthResponse respuesta(Usuario u) {
         String token = jwt.generarToken(u.getUsername(), u.getRol().name());
         return new AuthResponse(token, u.getUsername(), u.getRol().name(), jwt.getExpirationMs());

@@ -34,6 +34,21 @@ class SeguridadApiTest {
     }
 
     @Test
+    void refreshConTokenDevuelve200() throws Exception {
+        String body = mvc.perform(post("/api/auth/login").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"username\":\"user\",\"password\":\"1234\"}"))
+                .andReturn().getResponse().getContentAsString();
+        String token = body.replaceAll(".*\"token\":\"([^\"]+)\".*", "$1");
+        mvc.perform(post("/api/auth/refresh").header("Authorization", "Bearer " + token))
+                .andExpect(status().isOk());
+    }
+
+    @Test
+    void refreshSinTokenDevuelve401() throws Exception {
+        mvc.perform(post("/api/auth/refresh")).andExpect(status().isUnauthorized());
+    }
+
+    @Test
     void crearNoticiaSinTokenDevuelve401() throws Exception {
         mvc.perform(post("/api/noticias").contentType(MediaType.APPLICATION_JSON)
                         .content("{\"titulo\":\"Test\",\"contenido\":\"Contenido\"}"))

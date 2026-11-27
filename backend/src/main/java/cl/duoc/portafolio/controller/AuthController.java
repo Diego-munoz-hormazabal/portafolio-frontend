@@ -40,6 +40,15 @@ public class AuthController {
         return service.registrar(req);
     }
 
+    @PostMapping("/refresh")
+    @Operation(summary = "Renovar el token JWT (requiere un token aún vigente)",
+            description = "Devuelve un token nuevo con una nueva fecha de expiración. El frontend lo llama automáticamente antes de que el token venza.")
+    @ApiResponse(responseCode = "200", description = "Token renovado")
+    @ApiResponse(responseCode = "401", description = "Token faltante, inválido o ya expirado")
+    public AuthResponse refresh(Principal principal) {
+        return service.renovar(principal.getName());
+    }
+
     @GetMapping("/me")
     @Operation(summary = "Datos del usuario autenticado (requiere token)")
     @ApiResponse(responseCode = "401", description = "Sin token, token inválido o expirado")

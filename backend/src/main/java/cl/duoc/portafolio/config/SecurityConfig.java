@@ -45,6 +45,7 @@ public class SecurityConfig {
                 // Autenticación
                 .requestMatchers(HttpMethod.POST, "/api/auth/login", "/api/auth/register").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/auth/me").authenticated()
+                .requestMatchers(HttpMethod.POST, "/api/auth/refresh").authenticated()
                 // Contenido público (solo lectura)
                 .requestMatchers(HttpMethod.GET, "/api/noticias/**", "/api/proyectos/**").permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/mensajes").permitAll()

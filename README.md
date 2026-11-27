@@ -86,6 +86,7 @@ Si el backend está en otra URL, crea `frontend/.env` con `VITE_API_URL=http://I
 |---|---|:-:|:-:|:-:|
 | POST | /api/auth/login, /api/auth/register | ✅ | ✅ | ✅ |
 | GET | /api/auth/me | ❌ | ✅ | ✅ |
+| POST | /api/auth/refresh (renueva el JWT) | ❌ | ✅ | ✅ |
 | GET | /api/noticias, /api/noticias/{id}, /api/noticias/categorias | ✅ | ✅ | ✅ |
 | POST/PUT/DELETE | /api/noticias/** | ❌ | ❌ 403 | ✅ |
 | GET | /api/proyectos, /api/proyectos/{id} | ✅ | ✅ | ✅ |

@@ -7,6 +7,7 @@ export const authService = {
   register: (username, password) =>
     apiFetch('/auth/register', { method: 'POST', body: { username, password }, auth: false }),
   me: () => apiFetch('/auth/me'),
+  refresh: () => apiFetch('/auth/refresh', { method: 'POST' }),
 };
 
 // ----- Noticias (/api/noticias) -----

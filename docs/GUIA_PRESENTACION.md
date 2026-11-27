@@ -55,6 +55,7 @@ Qué mostrar y qué decir en cada indicador, con los archivos exactos del proyec
 **Explicar:**
 - **Login:** `AuthService.login` busca el usuario en la BD, compara la clave con BCrypt y genera un JWT firmado (HS256) con `sub` (usuario), `rol`, `iat` y `exp` (1 hora).
 - **Cada petición:** `JwtAuthFilter` lee el header `Authorization`, valida firma y expiración, saca el usuario y el rol del token y los registra en Spring Security (`ROLE_ADMIN` / `ROLE_USER`).
+- **Renovación del token:** `POST /api/auth/refresh` recibe un JWT aún vigente y devuelve uno nuevo con nueva expiración (`AuthService.renovar`). El frontend lo llama solo, 2 minutos antes de que venza.
 - **Autorización:** reglas por URL y método HTTP en `SecurityConfig` (`permitAll`, `hasRole("ADMIN")`, `hasAnyRole("USER","ADMIN")`).
 - API **STATELESS**: no hay sesión en el servidor, por eso CSRF está deshabilitado.
 - Respuestas: sin token o token expirado/falso → **401**; con token pero rol insuficiente → **403**.
@@ -67,7 +68,7 @@ Qué mostrar y qué decir en cada indicador, con los archivos exactos del proyec
 **Explicar:**
 - Al hacer login se guarda `{ token, username, rol }` en `localStorage` (clave `portafolio_session`). **Nunca la contraseña.**
 - **Persistencia:** al recargar (F5) la sesión se restaura sola.
-- **Expiración:** se lee el `exp` del JWT; si ya venció, la sesión se borra al cargar la página.
+- **Expiración y renovación:** se lee el `exp` del JWT; 2 minutos antes de vencer se pide un token nuevo a `/api/auth/refresh` (renovación automática). Si ya venció, la sesión se borra al cargar la página.
 - **Respuesta 401 del backend** con sesión (token vencido o inválido) → el interceptor de axios avisa, se cierra la sesión y se muestra "Tu sesión expiró".
 - **Cerrar sesión:** borra el token del navegador.
 - **Seguridad:** el frontend solo decodifica el token para la interfaz; quien valida la firma es el backend. Riesgo conocido de `localStorage` = XSS (React escapa el contenido por defecto, no se usa `dangerouslySetInnerHTML`). Alternativa más robusta: cookie `HttpOnly`.
