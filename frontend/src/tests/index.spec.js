@@ -19,3 +19,10 @@ import './api.spec';
 import './AuthProvider.spec';
 import './SoloRol.spec';
 
+// Formularios
+import './Login.spec';
+import './Registro.spec';
+import './Contacto.spec';
+import './NoticiaForm.spec';
+import './ProyectoForm.spec';
+
