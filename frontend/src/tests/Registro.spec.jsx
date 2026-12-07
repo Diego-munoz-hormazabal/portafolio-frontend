@@ -18,7 +18,15 @@ describe('Registro', () => {
   it('con contraseñas distintas muestra error y NO llama a la API', () => {
     const auth = renderRegistro();
     completar({ clave: 'clave1', confirmar: 'otra99' });
-    expect(screen.queryByText('Las contraseñas no coinciden')).not.toBeNull();
+    expect(screen.queryByText('Las contraseñas no coinciden.')).not.toBeNull();
+    expect(auth.register).not.toHaveBeenCalled();
+  });
+
+  it('rechaza un usuario con espacios y una contraseña corta', () => {
+    const auth = renderRegistro();
+    completar({ usuario: 'mi usuario', clave: '12', confirmar: '12' });
+    expect(screen.queryByText(/Usa solo letras/)).not.toBeNull();
+    expect(screen.queryByText(/al menos 4 caracteres/)).not.toBeNull();
     expect(auth.register).not.toHaveBeenCalled();
   });
 

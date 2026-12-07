@@ -15,3 +15,8 @@ body {
 .card:hover {
   box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.12) !important;
 }
+
+/* Ancho máximo de los formularios del panel admin (reemplaza el style={{ maxWidth: 800 }}) */
+.contenedor-formulario {
+  max-width: 800px;
+}

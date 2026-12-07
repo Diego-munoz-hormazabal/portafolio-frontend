@@ -30,6 +30,24 @@ describe('ProyectoForm (crear / editar proyecto)', () => {
     expect(actualizar).toHaveBeenCalledWith('1', jasmine.objectContaining({ tecnologias: ['React', 'Node.js'] }));
   });
 
+  it('validación: rechaza URLs que no empiezan con http(s) y título vacío', () => {
+    const crear = spyOn(proyectosService, 'crear');
+    renderNuevo();
+    fireEvent.change(screen.getByLabelText('URL de imagen'), { target: { value: 'foto.jpg' } });
+    enviar();
+    expect(screen.queryByText('El título es obligatorio.')).not.toBeNull();
+    expect(screen.queryByText(/La URL de la imagen debe comenzar/)).not.toBeNull();
+    expect(crear).not.toHaveBeenCalled();
+  });
+
+  it('al hacer clic en una sugerencia agrega la tecnología', () => {
+    renderNuevo();
+    fireEvent.change(screen.getByLabelText(/Tecnologías/), { target: { value: 'React' } });
+    fireEvent.click(screen.getByRole('button', { name: '+ MySQL' }));
+    expect(screen.getByLabelText(/Tecnologías/).value).toBe('React, MySQL');
+    expect(screen.queryByRole('button', { name: '+ React' })).toBeNull();
+  });
+
   it('muestra el error del backend', async () => {
     spyOn(proyectosService, 'crear').and.rejectWith(new Error('No tienes permisos para realizar esta acción'));
     renderNuevo();

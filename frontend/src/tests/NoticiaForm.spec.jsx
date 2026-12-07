@@ -36,6 +36,22 @@ describe('NoticiaForm (crear / editar noticia)', () => {
     expect(actualizar).toHaveBeenCalledWith('1', jasmine.objectContaining({ titulo: 'Certificación React' }));
   });
 
+  it('validación: no envía si el título y el contenido son muy cortos', () => {
+    const crear = spyOn(noticiasService, 'crear');
+    renderNueva();
+    fireEvent.change(screen.getByLabelText('Título'), { target: { value: 'Hola' } });
+    enviar();
+    expect(screen.queryByText(/El título debe tener al menos 5/)).not.toBeNull();
+    expect(screen.queryByText('El contenido es obligatorio.')).not.toBeNull();
+    expect(crear).not.toHaveBeenCalled();
+  });
+
+  it('sugiere categorías con un datalist', () => {
+    renderNueva();
+    const lista = document.getElementById(screen.getByLabelText('Categoría').getAttribute('list'));
+    expect([...lista.options].map((o) => o.value)).toEqual(['Tecnología', 'Deportes', 'Cultura', 'General']);
+  });
+
   it('muestra el error del backend y no sale del formulario', async () => {
     spyOn(noticiasService, 'crear').and.rejectWith(new Error('titulo: el título es obligatorio'));
     renderNueva();

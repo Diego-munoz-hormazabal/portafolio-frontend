@@ -19,7 +19,8 @@ import './api.spec';
 import './AuthProvider.spec';
 import './SoloRol.spec';
 
-// Formularios
+// Formularios y validaciones
+import './validaciones.spec';
 import './Login.spec';
 import './Registro.spec';
 import './Contacto.spec';

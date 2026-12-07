@@ -66,6 +66,23 @@ describe('Login', () => {
     expect(auth.limpiarAviso).toHaveBeenCalled();
   });
 
+  it('validación: con campos vacíos muestra errores y NO llama a la API', () => {
+    const auth = renderLogin();
+    ingresar('', '');
+    expect(screen.queryByText('Ingresa tu usuario.')).not.toBeNull();
+    expect(screen.queryByText('Ingresa tu contraseña.')).not.toBeNull();
+    expect(screen.getByLabelText('Usuario').className).toContain('is-invalid');
+    expect(auth.login).not.toHaveBeenCalled();
+  });
+
+  it('el error desaparece al corregir el campo', () => {
+    renderLogin();
+    ingresar('', '1234');
+    expect(screen.queryByText('Ingresa tu usuario.')).not.toBeNull();
+    fireEvent.change(screen.getByLabelText('Usuario'), { target: { value: 'admin' } });
+    expect(screen.queryByText('Ingresa tu usuario.')).toBeNull();
+  });
+
   it('si ya hay sesión redirige según el rol', () => {
     renderLogin({ auth: crearAuthFalso({ rol: 'ADMIN' }) });
     expect(screen.queryByText('Página admin')).not.toBeNull();

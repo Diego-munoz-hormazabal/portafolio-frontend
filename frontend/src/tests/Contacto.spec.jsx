@@ -28,6 +28,25 @@ describe('Contacto', () => {
     expect(screen.getByLabelText('Nombre').value).toBe('Ana');
   });
 
+  it('validación: correo inválido y mensaje corto bloquean el envío', () => {
+    const spy = spyOn(mensajesService, 'enviar');
+    renderConAuth(<Contacto textoBoton="Enviar mensaje" />);
+    completar({ nombre: '', correo: 'ana@correo', mensaje: 'Hola' });
+    expect(screen.queryByText('El nombre es obligatorio.')).not.toBeNull();
+    expect(screen.queryByText(/Escribe un correo válido/)).not.toBeNull();
+    expect(screen.queryByText(/al menos 10 caracteres/)).not.toBeNull();
+    expect(spy).not.toHaveBeenCalled();
+  });
+
+  it('sugiere dominios de correo en un datalist', () => {
+    renderConAuth(<Contacto />);
+    const correo = screen.getByLabelText('Correo');
+    fireEvent.change(correo, { target: { value: 'ana' } });
+    const opciones = [...document.getElementById(correo.getAttribute('list')).options].map((o) => o.value);
+    expect(opciones).toContain('ana@duocuc.cl');
+    expect(correo.getAttribute('autocomplete')).toBe('email');
+  });
+
   it('deshabilita el botón mientras envía', async () => {
     let terminar;
     spyOn(mensajesService, 'enviar').and.returnValue(new Promise((r) => { terminar = r; }));
