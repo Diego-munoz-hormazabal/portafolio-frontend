@@ -10,11 +10,11 @@ Hoy ambos viven en un solo repositorio (`eduardo9526/portafolio-personal`, carpe
 
 El repositorio tiene dos etapas:
 1. **Hasta el commit `129f58a`**: el frontend estaba en la **raíz** (`src/`, `package.json`...). Aquí están los commits de
-   eduardo9526, EduardoMartinez, DiegMuñozH y Diego-Munoz-Hormazabal-1.
+   los integrantes que crearon el frontend original.
 2. **Desde `4985447`**: el código se movió a `frontend/` y se agregó `backend/`.
 
 Por eso, `git subtree split --prefix=frontend` **pierde la primera etapa**: se probó en una copia y la rama resultante
-tuvo solo 14 commits, de los autores Benjamin Tapia y Diego-munoz-hormazabal. Para el indicador IE1.3
+tuvo solo 14 commits y perdió a los autores de la primera etapa. Para el indicador IE1.3
 (repositorio colaborativo) conviene conservar todo el historial del frontend.
 
 ## Propuesta

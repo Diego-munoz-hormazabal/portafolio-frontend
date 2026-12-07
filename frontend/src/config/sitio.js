@@ -4,7 +4,8 @@ export const SITIO = {
   // Nombre del sitio que se muestra en el menú y en la pestaña del navegador
   titulo: 'Portafolio Javier',
   descripcion: 'Estudiante de Informática Duoc UC | Desarrollo Full Stack',
-  github: 'https://github.com/Diego-munoz-hormazabal',
+  // [COMPLETAR] Enlace de ejemplo: reemplázalo por el GitHub real del dueño del portafolio
+  github: 'https://github.com',
   // [COMPLETAR] foto de ejemplo (Unsplash): reemplázala por tu foto si quieres
   foto: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=250',
   // [COMPLETAR] URL del video de presentación (YouTube). Ej: 'https://www.youtube.com/watch?v=XXXXXXXXXXX'
