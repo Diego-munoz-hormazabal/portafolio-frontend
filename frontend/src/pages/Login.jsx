@@ -73,10 +73,7 @@ function Login() {
               <p className="text-center mt-3 mb-0">
                 ¿No tienes cuenta? <Link to="/registro">Regístrate</Link>
               </p>
-              <hr />
-              <small className="text-muted d-block text-center">
-                Demo: <code>admin / 1234</code> (ADMIN) · <code>user / 1234</code> (USER)
-              </small>
+              {/* Las credenciales de prueba están en el README, no en la pantalla */}
             </Card.Body>
           </Card>
         </div>

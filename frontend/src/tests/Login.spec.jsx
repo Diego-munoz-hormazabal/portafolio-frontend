@@ -83,6 +83,11 @@ describe('Login', () => {
     expect(screen.queryByText('Ingresa tu usuario.')).toBeNull();
   });
 
+  it('no muestra credenciales de prueba en pantalla', () => {
+    renderLogin();
+    expect(document.body.textContent).not.toContain('1234');
+  });
+
   it('si ya hay sesión redirige según el rol', () => {
     renderLogin({ auth: crearAuthFalso({ rol: 'ADMIN' }) });
     expect(screen.queryByText('Página admin')).not.toBeNull();
