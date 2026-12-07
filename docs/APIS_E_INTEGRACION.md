@@ -101,5 +101,6 @@ Cada petición ── Authorization: Bearer <token> ──▶ JwtAuthFilter (fir
   y cada pantalla reacciona a respuestas exitosas y con error (API simulada).
 - **Recorrido real** frontend + backend: `frontend/e2e/capturas-manual.mjs` (Playwright) registra un usuario, envía un mensaje,
   inicia sesión como ADMIN y crea, edita y elimina una noticia. Capturas en [capturas/](capturas/).
-  Se ejecutó el 06-12-2026 con el backend en perfil H2 (base en memoria).
-- [COMPLETAR] Evidencia con MySQL de Laragon: captura de HeidiSQL con las tablas y los datos creados desde el frontend.
+  Se ejecutó el 06-12-2026 con el backend en perfil H2 y, de nuevo, con MySQL de Laragon.
+- **Con MySQL real (Laragon 6, MySQL 8.0.30, puerto 3308):** conexión, tablas, claves foráneas, datos creados desde la API
+  y recorrido completo sin errores. Ver [EVIDENCIA_MYSQL.md](EVIDENCIA_MYSQL.md).
