@@ -28,7 +28,7 @@ function App() {
       <Router>
         <div className="d-flex flex-column min-vh-100">
           <header>
-            <CustomNavbar nombreSitio={`Portafolio de ${SITIO.nombre.split(' ')[0]}`} />
+            <CustomNavbar nombreSitio={SITIO.titulo} />
           </header>
           {/* <main>: contenido principal de cada página */}
           <main id="contenido" className="flex-grow-1">
