@@ -12,6 +12,8 @@ where mvn >nul 2>nul && set "MVN=mvn"
 if not defined MVN if exist "%USERPROFILE%\maven\bin\mvn.cmd" set "MVN=%USERPROFILE%\maven\bin\mvn.cmd"
 if not defined MVN for /d %%D in ("%USERPROFILE%\maven\*") do if exist "%%D\bin\mvn.cmd" set "MVN=%%D\bin\mvn.cmd"
 
+rem Las pruebas del backend usan H2 en memoria y una clave JWT de prueba
+rem (backend/src/test/resources/config/application.properties): no necesitan Laragon ni JWT_SECRET.
 echo ===== PRUEBAS BACKEND =====
 if defined MVN (
   pushd backend
