@@ -14,7 +14,10 @@ describe('DetalleNoticia', () => {
     renderDetalle();
     expect(await screen.findByRole('heading', { name: 'Certificación React' })).toBeTruthy();
     expect(spy).toHaveBeenCalledWith('1');
-    expect(screen.getByText(/Publicado el 2026-10-15/).textContent).toContain('admin');
+    const publicado = screen.getByText(/Publicado el/);
+    expect(publicado.textContent).toContain('2026-10-15');
+    expect(publicado.textContent).toContain('admin');
+    expect(publicado.querySelector('time').getAttribute('datetime')).toBe('2026-10-15');
     expect(screen.queryByText('Editar')).toBeNull();
   });
 

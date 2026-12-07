@@ -34,3 +34,4 @@ import './Categorias.spec';
 import './DetalleNoticia.spec';
 import './DashboardAdmin.spec';
 import './Paginas.spec';
+import './Video.spec';

@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
 import App from '../App';
 import Footer from '../components/Footer';
 import { Introduccion } from '../components/Introduccion';
@@ -11,8 +12,9 @@ import { MENSAJES } from './datos';
 
 describe('Páginas y componentes simples', () => {
   it('Footer muestra el año, el nombre y el enlace a GitHub (props)', () => {
-    render(<Footer nombre="Javier" github="https://github.com/ejemplo" anio={2026} />);
+    render(<MemoryRouter><Footer nombre="Javier" descripcion="Estudiante" github="https://github.com/ejemplo" anio={2026} /></MemoryRouter>);
     expect(screen.getByText(/© 2026 Javier/)).toBeTruthy();
+    expect(screen.getByRole('navigation', { name: 'Enlaces' })).toBeTruthy();
     expect(screen.getByLabelText('GitHub').getAttribute('href')).toBe('https://github.com/ejemplo');
   });
 
@@ -61,7 +63,11 @@ describe('Páginas y componentes simples', () => {
     spyOn(proyectosService, 'listar').and.resolveTo([]);
     render(<App />);
     expect(await screen.findByText('Aún no hay noticias publicadas.')).toBeTruthy();
-    expect(screen.getByRole('navigation')).toBeTruthy();
-    expect(screen.getByRole('contentinfo')).toBeTruthy(); // <footer>
+    // Estructura semántica: <header> (banner), <nav>, <main> y <footer> (contentinfo)
+    expect(screen.getByRole('banner')).toBeTruthy();
+    expect(screen.getAllByRole('navigation').length).toBeGreaterThan(0);
+    expect(screen.getByRole('main')).toBeTruthy();
+    expect(screen.getByRole('contentinfo')).toBeTruthy();
+    expect(document.querySelectorAll('main section').length).toBeGreaterThanOrEqual(4);
   });
 });

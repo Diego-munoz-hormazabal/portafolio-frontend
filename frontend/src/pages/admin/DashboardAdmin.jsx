@@ -52,8 +52,8 @@ function DashboardAdmin() {
   const { noticias, proyectos, mensajes, usuarios } = datos;
 
   return (
-    <div className="container py-4">
-      <h2 className="mb-1">⚙️ Panel de Administración</h2>
+    <section className="container py-4" aria-labelledby="titulo-panel">
+      <h1 id="titulo-panel" className="h2 mb-1">⚙️ Panel de Administración</h1>
       <p className="text-muted">Sesión de <strong>{usuario}</strong> (ADMIN)</p>
 
       {aviso.texto && (
@@ -142,20 +142,20 @@ function DashboardAdmin() {
             ) : (
               <div className="list-group">
                 {mensajes.map((m) => (
-                  <div key={m.id} className="list-group-item d-flex justify-content-between align-items-start p-3">
+                  <article key={m.id} className="list-group-item d-flex justify-content-between align-items-start p-3">
                     <div>
                       <h6 className="mb-1">
                         {m.nombre} <span className="text-muted fw-normal">({m.correo})</span>{' '}
                         {m.autor ? <Badge bg="primary">usuario: {m.autor}</Badge> : <Badge bg="secondary">anónimo</Badge>}
                       </h6>
-                      <p className="mb-1" style={{ whiteSpace: 'pre-line' }}>{m.mensaje}</p>
+                      <p className="mb-1 texto-multilinea">{m.mensaje}</p>
                       <small className="text-muted">Fecha: {m.fecha}</small>
                     </div>
                     <Button size="sm" variant="outline-danger" className="ms-2"
                       onClick={() => ejecutar(() => mensajesService.eliminar(m.id), 'Mensaje eliminado', '¿Eliminar este mensaje?')}>
                       Eliminar
                     </Button>
-                  </div>
+                  </article>
                 ))}
               </div>
             )}
@@ -173,7 +173,7 @@ function DashboardAdmin() {
                     <tr key={u.id}>
                       <td>{u.id}</td>
                       <td>{u.username} {esYo && <Badge bg="dark">tú</Badge>}</td>
-                      <td style={{ maxWidth: 140 }}>
+                      <td className="columna-rol">
                         <Form.Select size="sm" value={u.rol} disabled={esYo} aria-label={`Rol de ${u.username}`}
                           onChange={(e) => ejecutar(() => usuariosService.cambiarRol(u.id, e.target.value), `Rol de ${u.username} actualizado a ${e.target.value}`)}>
                           <option value="USER">USER</option>
@@ -195,7 +195,7 @@ function DashboardAdmin() {
           </Tab>
         </Tabs>
       </Estado>
-    </div>
+    </section>
   );
 }
 
