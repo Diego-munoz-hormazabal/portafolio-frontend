@@ -1,4 +1,4 @@
-import { render } from '@testing-library/react';
+import { render, waitFor } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { AuthContext } from '../auth/AuthContext';
 import { SESSION_KEY } from '../auth/session';
@@ -68,3 +68,15 @@ export function renderConAuth(ui, { auth = crearAuthFalso(), ruta = '/', patron 
 
 /** Promesa que nunca termina: sirve para probar el estado "Cargando...". */
 export const promesaPendiente = () => new Promise(() => {});
+
+/**
+ * Espera (reintentando) hasta que la condición sea verdadera, por ejemplo cuando el
+ * componente se actualiza después de una respuesta asíncrona de la API.
+ * Ojo: en Jasmine, expect() NO lanza error al fallar, por eso waitFor necesita
+ * una condición que lance (throw) mientras no se cumple.
+ */
+export function esperarHasta(condicion, mensaje = 'la condición no se cumplió a tiempo') {
+  return waitFor(() => {
+    if (!condicion()) throw new Error(mensaje);
+  });
+}

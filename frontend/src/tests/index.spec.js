@@ -9,6 +9,13 @@ import './setup';
 // incluso los que aún no tienen pruebas (así el porcentaje es honesto).
 import '../App';
 
+// Pruebas migradas desde Vitest (13)
 import './session.spec';
 import './ProtectedRoute.spec';
 import './CustomNavbar.spec';
+
+// Lógica y servicios
+import './api.spec';
+import './AuthProvider.spec';
+import './SoloRol.spec';
+
