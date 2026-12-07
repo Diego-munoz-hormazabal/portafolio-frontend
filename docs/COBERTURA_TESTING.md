@@ -23,7 +23,7 @@ Configuración: `frontend/karma.conf.cjs`. Punto de entrada: `frontend/src/tests
 
 ```bash
 cd frontend
-npm test                      # 120 pruebas + reporte de cobertura
+npm test                      # 122 pruebas + reporte de cobertura
 # reporte HTML: frontend/coverage/html/index.html
 
 cd backend
@@ -32,14 +32,14 @@ mvn test                      # 30 pruebas (no necesita Laragon ni JWT_SECRET)
 
 ## 3. Resultado del frontend
 
-**120 pruebas ejecutadas, 120 exitosas, 0 fallidas** (Chrome Headless 158).
+**122 pruebas ejecutadas, 122 exitosas, 0 fallidas** (Chrome Headless 158).
 
 | Métrica | Cubierto / Total | Porcentaje |
 |---|---|---|
-| Líneas | 417 / 438 | **95,20 %** |
-| Sentencias | 469 / 493 | 95,13 % |
-| Ramas (if / ternarios) | 282 / 297 | 94,94 % |
-| Funciones | 157 / 173 | 90,75 % |
+| Líneas | 427 / 448 | **95,31 %** |
+| Sentencias | 479 / 503 | 95,22 % |
+| Ramas (if / ternarios) | 295 / 311 | 94,85 % |
+| Funciones | 159 / 175 | 90,85 % |
 
 Antes de este trabajo, con Vitest, había 13 pruebas y la cobertura de líneas medida con Karma era de **16 %**
 (incluyendo todos los archivos de `src/`).
@@ -106,8 +106,8 @@ al reporte, aunque no tengan pruebas propias. Solo se excluyen `main.jsx` (arran
 | `DetalleNoticia.spec.jsx` | 4 | Lee `:id` de la URL, `<time>`, botón Editar (ADMIN), 404 y otros errores |
 | `DashboardAdmin.spec.jsx` | 8 | Totales, eliminar con confirmación, cancelar, error 403, mensajes, cambio de rol, eliminar usuario, error de carga |
 | `Paginas.spec.jsx` | 8 | Footer, Introducción, 403, 404, Mi cuenta y estructura semántica de `App` (header, nav, main, footer) |
-| `Video.spec.jsx` | 3 | Conversión de URL de YouTube, iframe accesible y aviso sin URL |
-| **Total** | **120** | |
+| `Video.spec.jsx` | 5 | Conversión de URL de YouTube, iframe accesible, `<video>` con subtítulos y aviso sin URL |
+| **Total** | **122** | |
 
 ### Técnicas usadas
 

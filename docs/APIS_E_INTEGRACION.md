@@ -97,7 +97,7 @@ Cada petición ── Authorization: Bearer <token> ──▶ JwtAuthFilter (fir
 ## 7. Evidencia de la integración
 
 - **Pruebas del backend** (`mvn test`, 30 pruebas): CRUD, 401/403 y validaciones con MockMvc (ver [COBERTURA_TESTING.md](COBERTURA_TESTING.md)).
-- **Pruebas del frontend** (`npm test`, 120 pruebas): cada servicio llama al endpoint y método correctos (`api.spec.js`)
+- **Pruebas del frontend** (`npm test`, 122 pruebas): cada servicio llama al endpoint y método correctos (`api.spec.js`)
   y cada pantalla reacciona a respuestas exitosas y con error (API simulada).
 - **Recorrido real** frontend + backend: `frontend/e2e/capturas-manual.mjs` (Playwright) registra un usuario, envía un mensaje,
   inicia sesión como ADMIN y crea, edita y elimina una noticia. Capturas en [capturas/](capturas/).

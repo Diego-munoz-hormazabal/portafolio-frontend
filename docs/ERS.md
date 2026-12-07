@@ -113,7 +113,7 @@ Frontend: `frontend/src/utils/validaciones.js`. Backend: anotaciones `@NotBlank`
 | RNF-05 | Usabilidad | Mensajes de error claros bajo cada campo | `useFormulario` + `Form.Control.Feedback` |
 | RNF-06 | Responsividad | Uso correcto en celular (375 px), tablet (768 px) y escritorio (1280 px) | Grilla de Bootstrap y `index.css`; revisado sin desborde horizontal |
 | RNF-07 | Accesibilidad | HTML semántico, etiquetas asociadas, `alt` en imágenes, `title` en el video, foco visible | Componentes y `index.css` |
-| RNF-08 | Mantenibilidad | Pruebas automáticas del frontend con cobertura ≥ 70 % de líneas | 120 pruebas, 95,2 % ([COBERTURA_TESTING.md](COBERTURA_TESTING.md)) |
+| RNF-08 | Mantenibilidad | Pruebas automáticas del frontend con cobertura ≥ 70 % de líneas | 122 pruebas, 95,3 % ([COBERTURA_TESTING.md](COBERTURA_TESTING.md)) |
 | RNF-09 | Interoperabilidad | API REST documentada | Swagger UI y [DOCUMENTACION_API.md](DOCUMENTACION_API.md) |
 | RNF-10 | Portabilidad | Configuración por variables de entorno | `VITE_API_URL`, `DB_*`, `JWT_SECRET`, `CORS_ORIGINS` |
 
