@@ -1,5 +1,5 @@
 @echo off
-title PRUEBAS - backend (JUnit) y frontend (Vitest)
+title PRUEBAS - backend (JUnit) y frontend (Karma + Jasmine)
 cd /d "%~dp0"
 
 if not defined JAVA_HOME (
