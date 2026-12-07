@@ -5,6 +5,17 @@ import { mensajesService, noticiasService, proyectosService, usuariosService } f
 import { useAuth } from '../../auth/useAuth';
 import Estado from '../../components/Estado';
 
+/** Llama en paralelo a los 4 endpoints que necesita el panel. */
+async function obtenerDatosPanel() {
+  const [noticias, proyectos, mensajes, usuarios] = await Promise.all([
+    noticiasService.listar(),
+    proyectosService.listar(),
+    mensajesService.listar(),
+    usuariosService.listar(),
+  ]);
+  return { noticias, proyectos, mensajes, usuarios };
+}
+
 /**
  * Panel de administración (solo ADMIN, protegido en App.jsx y en el backend).
  * Consume los endpoints protegidos de la API con el JWT del administrador.
@@ -16,25 +27,28 @@ function DashboardAdmin() {
   const [error, setError] = useState('');
   const [aviso, setAviso] = useState({ tipo: '', texto: '' });
 
-  const cargar = useCallback(async () => {
-    try {
-      const [noticias, proyectos, mensajes, usuarios] = await Promise.all([
-        noticiasService.listar(),
-        proyectosService.listar(),
-        mensajesService.listar(),
-        usuariosService.listar(),
-      ]);
-      setDatos({ noticias, proyectos, mensajes, usuarios });
-      setError('');
-    } catch (e) {
-      setError(e.message);
-    } finally {
-      setCargando(false);
-    }
-  }, []);
+  /**
+   * Pide los 4 recursos a la API y guarda el resultado en el estado.
+   * Los setState ocurren DESPUÉS de la respuesta (dentro de .then/.catch), no de forma
+   * síncrona en el efecto: eso es lo que exige la regla react-hooks/set-state-in-effect.
+   * "activo" evita actualizar el estado si el componente ya se desmontó.
+   */
+  const cargar = useCallback((activo = () => true) =>
+    obtenerDatosPanel()
+      .then((nuevos) => {
+        if (!activo()) return;
+        setDatos(nuevos);
+        setError('');
+      })
+      .catch((e) => activo() && setError(e.message))
+      .finally(() => activo() && setCargando(false)), []);
 
   useEffect(() => {
-    cargar();
+    let montado = true;
+    cargar(() => montado);
+    return () => {
+      montado = false;
+    };
   }, [cargar]);
 
   /** Ejecuta una acción contra la API, muestra el resultado y recarga los datos. */
