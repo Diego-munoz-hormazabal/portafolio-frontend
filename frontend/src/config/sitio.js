@@ -4,6 +4,9 @@ export const SITIO = {
   descripcion: 'Estudiante de Informática Duoc UC | Desarrollo Full Stack',
   github: 'https://github.com/Benjamin-Tapia',
   foto: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=250',
+  // [COMPLETAR] URL del video de presentación (YouTube). Ej: 'https://www.youtube.com/watch?v=XXXXXXXXXXX'
+  // Mientras esté vacía, la sección de video muestra un aviso en lugar del reproductor.
+  video: '',
 };
 
 // URL base de la API REST (Spring Boot). Se puede cambiar con VITE_API_URL en un archivo .env
