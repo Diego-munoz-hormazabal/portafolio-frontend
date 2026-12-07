@@ -8,10 +8,11 @@
  *   4. Grabar:   npm run video
  *
  * El video queda en frontend/videos/  (formato .webm, 1280x720).
- * Cada etapa muestra un subtítulo arriba para que sincronices tu narración con el guion.
+ * Cada etapa muestra un subtítulo en pantalla y, además, se genera un archivo .vtt
+ * (subtítulos WebVTT) con los mismos textos, para usarlo como <track> accesible en el sitio.
  */
 import { chromium } from 'playwright';
-import { mkdirSync, readdirSync, renameSync } from 'node:fs';
+import { mkdirSync, readdirSync, renameSync, writeFileSync } from 'node:fs';
 
 const FRONT = process.env.FRONT_URL || 'http://localhost:5173';
 const BACK = process.env.BACK_URL || 'http://localhost:8080';
@@ -20,8 +21,28 @@ const usuarioDemo = `demo${Date.now().toString().slice(-5)}`;
 
 const esperar = (ms = PAUSA) => new Promise((r) => setTimeout(r, ms));
 
+// Subtítulos para el archivo .vtt: momento (ms desde que empieza la grabación) y texto
+let inicioGrabacion = 0;
+const subtitulos = [];
+
+/** Convierte milisegundos al formato de tiempo de WebVTT (00:01:02.345). */
+function tiempoVtt(ms) {
+  const fecha = new Date(Math.max(ms, 0));
+  return fecha.toISOString().slice(11, 23);
+}
+
+/** Arma el contenido del archivo .vtt a partir de los subtítulos mostrados. */
+function generarVtt(duracionTotal) {
+  const bloques = subtitulos.map((s, i) => {
+    const fin = i + 1 < subtitulos.length ? subtitulos[i + 1].t : duracionTotal;
+    return [String(i + 1), `${tiempoVtt(s.t)} --> ${tiempoVtt(fin)}`, s.texto, ''].join('\n');
+  });
+  return ['WEBVTT', '', ...bloques].join('\n');
+}
+
 /** Muestra (o actualiza) un subtítulo fijo en la parte superior de la página. */
 async function subtitulo(page, texto) {
+  subtitulos.push({ t: Date.now() - inicioGrabacion, texto });
   await page.evaluate((t) => {
     let el = document.getElementById('__subtitulo');
     if (!el) {
@@ -73,6 +94,7 @@ async function main() {
     locale: 'es-CL',
   });
   const page = await context.newPage();
+  inicioGrabacion = Date.now(); // la grabación comienza al abrir la página
   page.on('dialog', (d) => d.accept()); // confirma los "¿Eliminar...?"
 
   // 1. Swagger
@@ -207,12 +229,14 @@ async function main() {
   await esperar(2500);
 
   await context.close(); // aquí se escribe el video
+  const duracionTotal = Date.now() - inicioGrabacion;
   await browser.close();
 
   const archivo = readdirSync('videos').filter((f) => f.endsWith('.webm')).sort().pop();
   if (archivo) {
     const destino = `videos/demo-portafolio-${new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-')}.webm`;
     renameSync(`videos/${archivo}`, destino);
+    writeFileSync(destino.replace(/\.webm$/, '.vtt'), generarVtt(duracionTotal));
     console.log(`\n✅ Video generado: frontend/${destino}`);
   }
 }
