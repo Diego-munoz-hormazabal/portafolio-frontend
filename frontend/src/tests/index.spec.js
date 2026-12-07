@@ -26,3 +26,10 @@ import './Contacto.spec';
 import './NoticiaForm.spec';
 import './ProyectoForm.spec';
 
+// Páginas que consumen la API
+import './Noticias.spec';
+import './Proyectos.spec';
+import './Categorias.spec';
+import './DetalleNoticia.spec';
+import './DashboardAdmin.spec';
+import './Paginas.spec';
