@@ -1,0 +1,97 @@
+WEBVTT
+
+1
+00:00:00.774 --> 00:00:08.176
+1. Backend Spring Boot: API REST documentada con Swagger
+
+2
+00:00:08.176 --> 00:00:14.812
+2. Visitante: noticias y proyectos se cargan desde la API (MySQL)
+
+3
+00:00:14.812 --> 00:00:18.167
+3. Filtro por categoría: GET /api/noticias?categoria=...
+
+4
+00:00:18.167 --> 00:00:21.322
+Detalle: GET /api/noticias/{id}
+
+5
+00:00:21.322 --> 00:00:24.477
+4. Sin sesión, /admin redirige al login (ruta protegida)
+
+6
+00:00:24.477 --> 00:00:27.629
+5. Registro de usuario nuevo (rol USER): demo93039
+
+7
+00:00:27.629 --> 00:00:30.938
+El backend devuelve un JWT; el menú muestra el rol USER
+
+8
+00:00:30.938 --> 00:00:39.718
+6. Mensaje de contacto con sesión: se asocia al usuario en la BD
+
+9
+00:00:39.718 --> 00:00:43.565
+Mi cuenta: GET /api/auth/me y GET /api/mensajes/mios
+
+10
+00:00:43.565 --> 00:00:47.278
+7. Rol USER intentando entrar al Panel Admin → 403 Acceso denegado
+
+11
+00:00:47.278 --> 00:00:48.495
+8. Sesión persistente: se guarda token + usuario + rol (nunca la contraseña)
+
+12
+00:00:48.495 --> 00:00:52.819
+localStorage: {"token":"eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJkZW1vOTMwMzkiLCJyb2wiOiJVU0V...
+
+13
+00:00:52.819 --> 00:00:55.992
+Al recargar (F5) la sesión se mantiene
+
+14
+00:00:55.992 --> 00:00:59.144
+Cerrar sesión: se elimina el token del navegador
+
+15
+00:00:59.144 --> 00:01:01.542
+9. Login como ADMIN
+
+16
+00:01:01.542 --> 00:01:05.412
+Panel Admin: consume endpoints protegidos con el JWT del ADMIN
+
+17
+00:01:05.412 --> 00:01:15.436
+10. CREATE: POST /api/noticias
+
+18
+00:01:15.436 --> 00:01:20.695
+11. UPDATE: PUT /api/noticias/{id}
+
+19
+00:01:20.695 --> 00:01:24.549
+La noticia ya aparece en el sitio público (READ)
+
+20
+00:01:24.549 --> 00:01:27.848
+12. DELETE: DELETE /api/noticias/{id}
+
+21
+00:01:27.848 --> 00:01:31.698
+13. Mensajes: se ve cuál fue enviado por un usuario y cuál anónimo
+
+22
+00:01:31.698 --> 00:01:34.973
+14. Gestión de roles: demo93039 pasa de USER a ADMIN
+
+23
+00:01:34.973 --> 00:01:38.849
+El backend no permite cambiar tu propio rol (select deshabilitado)
+
+24
+00:01:38.849 --> 00:01:42.793
+Fin del flujo: frontend ↔ API REST ↔ JWT/roles ↔ MySQL

@@ -17,7 +17,7 @@ El sitio se adapta a celular, tablet y computador. En pantallas pequeñas el men
 ## 2. Visitante (sin iniciar sesión)
 
 ### 2.1 Inicio
-Muestra la presentación, las últimas 3 noticias, los proyectos, el video de presentación y el formulario de contacto.
+Muestra la presentación, las últimas 3 noticias, los proyectos, el video de presentación (con subtítulos) y el formulario de contacto.
 
 ![Inicio](capturas/01-inicio.png)
 ![Noticias en el inicio](capturas/02-inicio-noticias.png)
@@ -132,5 +132,7 @@ Permite cambiar el rol (USER ↔ ADMIN) o eliminar usuarios.
 
 ## 7. Pendiente
 
-- [COMPLETAR] Captura del video de presentación cuando exista la URL (`SITIO.video` en `frontend/src/config/sitio.js`).
+- El video de presentación (sección "Video de presentación del proyecto" del inicio) se reproduce con los controles del
+  navegador; los subtítulos en español se activan con el botón CC. Si se sube un video a YouTube, basta con poner
+  su enlace en `SITIO.video` (`frontend/src/config/sitio.js`).
 - [COMPLETAR] Capturas en celular, si el docente las pide (en el navegador: F12 → modo dispositivo).

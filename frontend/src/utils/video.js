@@ -19,3 +19,14 @@ export function urlEmbebida(url) {
   }
   return '';
 }
+
+/** true si la URL apunta a un archivo de video propio (.webm, .mp4 u .ogg). */
+export function esArchivoDeVideo(url) {
+  return /\.(webm|mp4|ogg)(\?.*)?$/i.test(url || '');
+}
+
+/** Tipo MIME para la etiqueta <source>: 'video/webm', 'video/mp4' u 'video/ogg'. */
+export function tipoDeVideo(url) {
+  const extension = (url || '').split('?')[0].split('.').pop().toLowerCase();
+  return `video/${extension}`;
+}

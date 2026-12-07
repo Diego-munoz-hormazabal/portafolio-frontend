@@ -1,3 +1,6 @@
+// Ruta base donde Vite publica la carpeta public/ ('/' en desarrollo)
+const BASE = import.meta.env.BASE_URL || '/';
+
 // Datos personales que se muestran en el portafolio (edítalos a tu gusto)
 export const SITIO = {
   nombre: 'Javier',
@@ -8,9 +11,11 @@ export const SITIO = {
   github: 'https://github.com',
   // [COMPLETAR] foto de ejemplo (Unsplash): reemplázala por tu foto si quieres
   foto: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=250',
-  // [COMPLETAR] URL del video de presentación (YouTube). Ej: 'https://www.youtube.com/watch?v=XXXXXXXXXXX'
-  // Mientras esté vacía, la sección de video muestra un aviso en lugar del reproductor.
-  video: '',
+  // Video de presentación: archivo propio en public/video (grabado con e2e/grabar-video.mjs)
+  // con subtítulos .vtt. También acepta un enlace de YouTube, por ejemplo:
+  // 'https://www.youtube.com/watch?v=XXXXXXXXXXX' (en ese caso, subtitulos queda sin uso).
+  video: `${BASE}video/demo-portafolio.webm`,
+  subtitulosVideo: `${BASE}video/demo-portafolio.vtt`,
 };
 
 // URL base de la API REST (Spring Boot). Se puede cambiar con VITE_API_URL en un archivo .env

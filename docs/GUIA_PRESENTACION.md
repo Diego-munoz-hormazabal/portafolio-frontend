@@ -27,6 +27,8 @@ y frontend (`2-iniciar-frontend.bat`) corriendo.
 **Explicar:**
 - Estructura semántica: `<header>` (menú), `<nav>` (menú, filtro de categorías y enlaces del pie), `<main>` (contenido de cada página),
   `<section>` (cada bloque con su título), `<article>` (cada noticia, proyecto y mensaje), `<footer>` informativo y `<time>` en las fechas.
+- Video embebido con `<video controls>` y `<track kind="captions" srclang="es">` (subtítulos WebVTT): es una grabación real de la app
+  hecha con `frontend/e2e/grabar-video.mjs`, que genera el video y los subtítulos sincronizados.
 - Cada página tiene un `<h1>` y las secciones usan `<h2>`/`<h3>` en orden (accesibilidad y lectores de pantalla).
 - Hipervínculos funcionales entre páginas con `Link` de React Router (Inicio, Categorías, Detalle, Login, Registro, Mi cuenta, Panel).
 - Imágenes con `alt` descriptivo; video embebido en `<iframe>` con `title`, dentro de `<figure>` + `<figcaption>` y contenedor `ratio-16x9`.

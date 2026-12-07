@@ -12,7 +12,7 @@ function Inicio() {
       <Introduccion nombre={SITIO.nombre} descripcion={SITIO.descripcion} github={SITIO.github} foto={SITIO.foto} />
       <Noticias titulo="Últimas Noticias" limite={3} />
       <Proyectos titulo="Mis Proyectos" colorBadge="dark" />
-      <VideoPresentacion url={SITIO.video} titulo="Video de presentación del proyecto" />
+      <VideoPresentacion url={SITIO.video} subtitulos={SITIO.subtitulosVideo} titulo="Video de presentación del proyecto" />
       <Contacto titulo="Contáctame" textoBoton="Enviar mensaje" />
     </>
   );

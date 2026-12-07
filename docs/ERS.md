@@ -62,7 +62,7 @@ y base de datos MySQL (Laragon). Arquitectura detallada en [APIS_E_INTEGRACION.m
 | RF-03 | Filtrar noticias por categoría | Todos | Media | `Categorias.jsx`, `GET /api/noticias?categoria=` |
 | RF-04 | Ver el detalle de una noticia | Todos | Alta | `DetalleNoticia.jsx`, `GET /api/noticias/{id}` |
 | RF-05 | Listar proyectos con tecnologías, imagen y enlace | Todos | Alta | `Proyectos.jsx`, `GET /api/proyectos` |
-| RF-06 | Mostrar un video de presentación embebido | Todos | Media | `VideoPresentacion.jsx` ([COMPLETAR] URL del video) |
+| RF-06 | Mostrar un video de presentación embebido, con controles y subtítulos | Todos | Media | `VideoPresentacion.jsx`, `public/video/demo-portafolio.webm` + `.vtt` |
 | RF-07 | Enviar un mensaje de contacto validado | Todos | Alta | `Contacto.jsx`, `POST /api/mensajes` |
 | RF-08 | Registrarse (siempre con rol USER) | Visitante | Alta | `Registro.jsx`, `POST /api/auth/register` |
 | RF-09 | Iniciar y cerrar sesión | Todos | Alta | `Login.jsx`, `POST /api/auth/login` |
